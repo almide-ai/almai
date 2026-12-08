@@ -42,7 +42,7 @@ fn tools_to_json(ts: List[Tool]) -> Value =
       ("name", value.string(t.name)), ("description", value.string(t.description)), ("parameters", t.parameters)]))])))
 
 fn parse_tool_calls(msg: Value) -> List[ToolCall] =
-  value.get_array(msg, "tool_calls") ?? []
+  (value.get_array(msg, "tool_calls") ?? [])
     |> list.filter_map((tc) => {
       let func = value.get(tc, "function") ?? value.null()
       let name = value.get_string(func, "name") ?? ""
